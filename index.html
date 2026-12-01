@@ -386,7 +386,19 @@ else authBusy=false;
 function render(){if(!USER){document.getElementById('app').innerHTML=authView();return}var r=location.hash.slice(1);if(!R[r])r='home';document.getElementById('app').innerHTML=R[r]();initPad()}
 document.addEventListener('input',function(){var e=document.getElementById('m_tot');if(!e)return;var t=0;SC.forEach(function(k){t+=+v('m_'+k[0])||0});e.textContent=t});
 window.addEventListener('hashchange',function(){signing=null;render();window.scrollTo(0,0)});
-render();
+function annual(){
+  return head('annual')+metaCard()+'<div class="card">'+fld('a_sub','Subject','text','e.g. ICT')+'<label for="a_month">Months</label><select id="a_month">'+MONTHS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select>'+
+  ta('a_days','Days (write as many days as you need)',5)+fld('a_topic','Topic / Subtopic')+fld('a_per','Weeks','text','e.g. 1-2')+
+  ta('a_gen','General objectives',2)+fld('a_met','Methods','text','e.g. group discussion')+fld('a_med','Media','text','e.g. projector, chart')+ta('a_ass','Assessment',2)+
+  btn('annual','Add to plan',"add('annual')")+'</div>'+
+  '<div class="card">'+list(S.annual,function(x,i){return '<div class="row"><div><b>'+esc(x.month)+' · '+esc(x.topic)+'</b><span>'+rowv([['Subject',x.sub],['Days',x.days],['Weeks',x.per],['General objectives',x.gen],['Methods',x.met],['Media',x.med],['Assessment',x.ass]]).replace(/^<br>/,'')+'</span></div><button class="x" onclick="del(\'annual\','+i+')">Delete</button></div>'},'No plans added yet.')+'</div>'+planActions('annual')+sigCard();
+}
+VA=[['Months','month'],['Days','days'],['Topic / Subtopic','topic'],['Weeks','per'],['General objectives','gen'],['Methods','met'],['Media','med'],['Assessment','ass']];
+var _br=buildReport;
+buildReport=function(){return _br().replace(/ \| Period /g,' | Weeks ')};
+var _st=document.createElement('style');_st.textContent='.vt td{white-space:pre-wrap}';document.head.appendChild(_st);
+ 
+ render();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body></html>
