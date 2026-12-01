@@ -115,13 +115,13 @@ function home(){
 }
 function rowv(pairs){return pairs.filter(function(p){return p[1]}).map(function(p){return '<br><b style="display:inline">'+p[0]+':</b> '+esc(p[1])}).join('')}
 function annual(){
-  return head('annual')+metaCard()+'<div class="card">'+fld('a_sub','Subject','text','e.g. ICT')+'<label for="a_month">Months</label><select id="a_month">'+['September','October','November','December','January','February','March','April','May','June'].map(function(m){return '<option>'+m+'</option>'}).join('')+'</select>'+
+return head('annual')+metaCard()+'<div class="card">'+fld('a_sub','Subject','text','e.g. ICT')+'<label for="a_month">Months</label><select id="a_month">'+['September','October','November','December','January','February','March','April','May','June'].map(function(m){return '<option>'+m+'</option>'}).join('')+'</select>'+
   fld('a_days','Days','text','e.g. 1-5 / Monday')+fld('a_topic','Topic / Subtopic')+fld('a_per','Period','number')+
   ta('a_spec','Specific objectives',2)+ta('a_gen','General objectives',2)+fld('a_met','Methods','text','e.g. group discussion')+fld('a_med','Media','text','e.g. projector, chart')+ta('a_ass','Assessment',2)+
   btn('annual','Add to plan',"add('annual')")+'</div>'+
   '<div class="card">'+list(S.annual,function(x,i){return '<div class="row"><div><b>'+esc(x.month)+' · '+esc(x.topic)+'</b><span>'+rowv([['Subject',x.sub],['Days',x.days],['Period',x.per],['Specific objectives',x.spec],['General objectives',x.gen],['Methods',x.met],['Media',x.med],['Assessment',x.ass]]).replace(/^<br>/,'')+'</span></div><button class="x" onclick="del(\'annual\','+i+')">Delete</button></div>'},'No plans added yet.')+'</div>'+planActions('annual')+sigCard();
 }
-function daily(){
+ function daily(){
   return head('daily')+metaCard()+'<div class="card">'+fld('d_sub','Subject','text','e.g. ICT')+fld('d_days','Days','text','e.g. Monday / Meskerem 5')+ta('d_intro','Introduction (5\')',2)+ta('d_main','Main activity (30\')',3)+ta('d_sum','Summary / Conclusion (5\')',2)+fld('d_topic','Content')+fld('d_time','Time','text','e.g. 40 min / 3rd period')+ta('d_obj','Specific objective',2)+
   ta('d_tea','Teacher activity',3)+ta('d_stu','Student activity',3)+fld('d_met','Teaching method','text','e.g. group discussion')+fld('d_med','Media','text','e.g. projector, chart')+
   ta('d_ass','Assessment',2)+btn('daily','Save plan',"add('daily')")+'</div>'+
@@ -163,7 +163,7 @@ function assessment(){
 }
 function add(k){
   var o;
-  if(k==='annual'){o={sub:v('a_sub'),month:v('a_month'),days:v('a_days'),topic:v('a_topic'),per:v('a_per'),spec:v('a_spec'),gen:v('a_gen'),met:v('a_met'),med:v('a_med'),ass:v('a_ass')};if(!o.topic)return alert('Enter the topic / subtopic.')}
+  if(k==='annual') o={sub:v('a_sub'),month:v('a_month'),days:v('a_days'),topic:v('a_topic'),per:v('a_per'),gen:v('a_gen'),met:v('a_met'),med:v('a_med'),ass:v('a_ass')};
   else{o={sub:v('d_sub'),days:v('d_days'),intro:v('d_intro'),main:v('d_main'),sum:v('d_sum'),topic:v('d_topic'),obj:v('d_obj'),time:v('d_time'),tea:v('d_tea'),stu:v('d_stu'),met:v('d_met'),med:v('d_med'),ass:v('d_ass')};if(!o.topic)return alert('Enter the content.')}
   S[k].push(o);save();render();
 }
@@ -198,7 +198,7 @@ function planActions(k){return '<div class="card"><button class="btn" style="--a
 var viewKind='annual',viewSub='',repKind='annual',repSub='',repNote='';
 function openView(k){viewKind=k;viewSub='';go('view')}
 function openReport(k){repKind=k;repSub='';go('report')}
-var VA=[['Months','month'],['Days','days'],['Topic / Subtopic','topic'],['Period','per'],['Specific objectives','spec'],['General objectives','gen'],['Methods','met'],['Media','med'],['Assessment','ass']];
+var VA=[['Months','month'],['Days','days'],['Topic / Subtopic','topic'],['Weeks','per'],['General objectives','gen'],['Methods','met'],['Media','med'],['Assessment','ass']];
 var VD=[['Days','days'],['Introduction (5\')','intro'],['Main activity (30\')','main'],['Summary / Conclusion (5\')','sum'],['Content','topic'],['Time','time'],['Specific objective','obj'],['Teacher activity','tea'],['Student activity','stu'],['Teaching method','met'],['Media','med'],['Assessment','ass']];
 function cv(x,k){return k==='days'?(x.days||x.date||''):(x[k]||'')}
 function subjects(k){var o=[];S[k].forEach(function(x){if(x.sub&&o.indexOf(x.sub)<0)o.push(x.sub)});return o}
@@ -250,7 +250,7 @@ function buildReport(){
     var items=S[repKind].filter(function(x){return !repSub||x.sub===repSub});
     t+='\n';
     items.forEach(function(x,i){
-      if(repKind==='annual')t+=(i+1)+'. '+[x.sub,x.month,x.days&&('Days '+x.days),x.topic,x.per&&('Period '+x.per),x.met&&('Method: '+x.met),x.ass&&('Assessment: '+x.ass)].filter(Boolean).join(' | ')+'\n';
+         if(repKind==='annual')t+=(i+1)+'. '+[x.sub,x.month,x.days&&('Days '+x.days),x.topic,x.per&&('Weeks '+x.per),x.met&&('Method: '+x.met),x.ass&&('Assessment: '+x.ass)].filter(Boolean).join(' | ')+'\n';
       else t+=(i+1)+'. '+[x.sub,cv(x,'days'),x.topic,x.time,x.met&&('Method: '+x.met),x.ass&&('Assessment: '+x.ass)].filter(Boolean).join(' | ')+'\n';
     });
   }else if(repKind==='attendance'){
