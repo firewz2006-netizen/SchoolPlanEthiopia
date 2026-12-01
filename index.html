@@ -397,7 +397,19 @@ VA=[['Months','month'],['Days','days'],['Topic / Subtopic','topic'],['Weeks','pe
 var _br=buildReport;
 buildReport=function(){return _br().replace(/ \| Period /g,' | Weeks ')};
 var _st=document.createElement('style');_st.textContent='.vt td{white-space:pre-wrap}';document.head.appendChild(_st);
- 
+ var _fld=fld;
+fld=function(id,l,t,ph){
+ if(/^[ad]_/.test(id)&&(!t||t==='text'))return '<label for="'+id+'">'+l+'</label><textarea id="'+id+'" rows="3" placeholder="'+(ph||'')+'"></textarea>';
+ return _fld(id,l,t,ph)};
+var _ta=ta;
+ta=function(id,l,r){return _ta(id,l,Math.max(r||2,3))};
+function grow(e){e.style.height='auto';e.style.height=(e.scrollHeight+2)+'px'}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')grow(e.target)});
+var _rn=render;
+render=function(){_rn();document.querySelectorAll('textarea').forEach(grow)};
+var _s2=document.createElement('style');
+_s2.textContent='textarea{resize:vertical;min-height:5em}.row span{white-space:pre-wrap}.row>div{min-width:0;overflow-wrap:anywhere}';
+document.head.appendChild(_s2);
  render();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
